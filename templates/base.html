@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PatitasApp - {% block titulo %}Inicio{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Inicio</a>
+        <a href="{{ url_for('reportar') }}">Reportar perdida</a>
+        <a href="{{ url_for('avistamiento') }}">Avistamiento</a>
+        <a href="{{ url_for('alertas') }}">Alertas</a>
+        <a href="{{ url_for('buscador') }}">Buscador</a>
+        <a href="{{ url_for('cuidadores') }}">Cuidadores</a>
+    </nav>
+    <main>
+        {% block contenido %}{% endblock %}
+    </main>
+</body>
+</html>

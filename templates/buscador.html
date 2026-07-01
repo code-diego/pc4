@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Buscador{% endblock %}
+{% block contenido %}
+<h1>Buscador por imagen</h1>
+<form method="post" enctype="multipart/form-data">
+    <label>Imagen (JPEG/PNG)
+        <input type="file" name="imagen" accept="image/jpeg,image/png" required>
+    </label>
+    <fieldset>
+        <legend>Intencion</legend>
+        <label><input type="radio" name="intencion" value="adopcion" required> Adopcion</label>
+        <label><input type="radio" name="intencion" value="venta"> Venta</label>
+        <label><input type="radio" name="intencion" value="verificar"> Verificar Perdida</label>
+    </fieldset>
+    <button type="submit">Buscar</button>
+</form>
+{% endblock %}

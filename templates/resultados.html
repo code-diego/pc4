@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Resultados{% endblock %}
+{% block contenido %}
+<h1>Resultados: {{ resultado['intencion'] }}</h1>
+<p>Fuente: {{ resultado['origen'] }}</p>
+{% if resultado['items'] %}
+<ul>
+    {% for item in resultado['items'] %}
+    <li><strong>{{ item['nombre'] }}</strong> - {{ item['detalle'] }}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Sin coincidencias.</p>
+{% endif %}
+<a href="{{ url_for('buscador') }}">Nueva busqueda</a>
+{% endblock %}

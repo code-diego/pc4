@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titulo %}Cuidadores{% endblock %}
+{% block contenido %}
+<h1>Red de cuidadores</h1>
+
+<h2>Registrarse como cuidador</h2>
+<form method="post">
+    <label>Nombre <input name="nombre" required></label>
+    <label>Rol
+        <select name="rol">
+            <option value="solidario">Cuidador Solidario</option>
+            <option value="profesional">Cuidador Profesional</option>
+            <option value="especializado">Cuidador Especializado</option>
+        </select>
+    </label>
+    <fieldset>
+        <legend>Especies aceptadas</legend>
+        <label><input type="checkbox" name="especies" value="perro"> Perro</label>
+        <label><input type="checkbox" name="especies" value="gato"> Gato</label>
+        <label><input type="checkbox" name="especies" value="otros"> Otros</label>
+    </fieldset>
+    <fieldset>
+        <legend>Tamaños aceptados</legend>
+        <label><input type="checkbox" name="tamanos" value="pequeno"> Pequeño</label>
+        <label><input type="checkbox" name="tamanos" value="mediano"> Mediano</label>
+        <label><input type="checkbox" name="tamanos" value="grande"> Grande</label>
+    </fieldset>
+    <label><input type="checkbox" name="medicamentos"> Administra medicamentos</label>
+    <label><input type="checkbox" name="alertas_activas" checked> Recibir alertas de mascotas perdidas</label>
+    <label>Documento de identidad <input name="documento" required></label>
+    <label>Latitud <input name="lat" type="number" step="any" required></label>
+    <label>Longitud <input name="lng" type="number" step="any" required></label>
+    <button type="submit">Registrarme</button>
+</form>
+
+<h2>Cuidadores registrados</h2>
+{% for c in cuidadores %}
+<div class="card">
+    <h3>{{ c['nombre'] }} - {{ c['rol'] }}</h3>
+    <p>Especies: {{ c['especies'] or 'no especifica' }} | Tamaños: {{ c['tamanos'] or 'no especifica' }}</p>
+    <p>Medicamentos: {{ 'si' if c['medicamentos'] else 'no' }} |
+       Alertas: {{ 'activas' if c['alertas_activas'] else 'inactivas' }} |
+       {{ 'Verificado' if c['verificado'] else 'Pendiente de verificacion' }}</p>
+    <p>Calificacion: {{ promedios[c['id']] if promedios[c['id']] is not none else 'sin reseñas' }}</p>
+    <form method="post" action="{{ url_for('resena', cuidador_id=c['id']) }}">
+        <label>Puntaje
+            <select name="puntaje">
+                <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+            </select>
+        </label>
+        <input name="comentario" placeholder="Comentario">
+        <button type="submit">Dejar reseña</button>
+    </form>
+</div>
+{% endfor %}
+{% endblock %}

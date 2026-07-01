@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Alertas{% endblock %}
+{% block contenido %}
+<h1>Alertas de mascotas perdidas</h1>
+{% if nuevos %}
+<p class="ok">Se generaron {{ nuevos }} alertas nuevas.</p>
+{% endif %}
+{% if alertas %}
+<ul>
+    {% for a in alertas %}
+    <li>{{ a['mensaje'] }}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No hay alertas todavia.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<h1>PatitasApp</h1>
+<p>Plataforma de reporte de mascotas perdidas, buscador por imagen y red de cuidadores.</p>
+<ul>
+    <li><a href="{{ url_for('reportar') }}">Reportar una mascota perdida</a></li>
+    <li><a href="{{ url_for('avistamiento') }}">Registrar un avistamiento</a></li>
+    <li><a href="{{ url_for('buscador') }}">Buscar por imagen</a></li>
+    <li><a href="{{ url_for('cuidadores') }}">Red de cuidadores</a></li>
+</ul>
+{% endblock %}

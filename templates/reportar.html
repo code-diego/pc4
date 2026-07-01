@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Reportar perdida{% endblock %}
+{% block contenido %}
+<h1>Reportar mascota perdida</h1>
+<form method="post" enctype="multipart/form-data">
+    <label>Nombre <input name="nombre" required></label>
+    <label>Especie <input name="especie" required></label>
+    <label>Raza <input name="raza"></label>
+    <label>Foto <input type="file" name="foto" accept="image/*"></label>
+    <label>Descripcion <textarea name="descripcion"></textarea></label>
+    <label>Tu nombre (dueño) <input name="dueno" required></label>
+    <label>Latitud <input name="lat" type="number" step="any" required></label>
+    <label>Longitud <input name="lng" type="number" step="any" required></label>
+    <label>Radio de alerta (km) <input name="radio" type="number" step="any" value="1"></label>
+    <button type="submit">Reportar y alertar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Avistamiento{% endblock %}
+{% block contenido %}
+<h1>Registrar avistamiento</h1>
+<p>Anonimo: no necesitas registrarte.</p>
+<form method="post" enctype="multipart/form-data">
+    <label>Foto <input type="file" name="foto" accept="image/*"></label>
+    <label>Descripcion <textarea name="descripcion"></textarea></label>
+    <label>Latitud <input name="lat" type="number" step="any" required></label>
+    <label>Longitud <input name="lng" type="number" step="any" required></label>
+    <button type="submit">Enviar avistamiento</button>
+</form>
+{% endblock %}
